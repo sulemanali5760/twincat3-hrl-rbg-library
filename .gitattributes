@@ -1,0 +1,7 @@
+# GitHub has no language entry for TwinCAT Structured Text (.TcPOU). Without this, the repo is
+# labelled after its HMI theme and helper scripts.
+*.css linguist-detectable=false
+*.tpl linguist-detectable=false
+*.ps1 linguist-detectable=false
+*.py linguist-detectable=false
+*.html linguist-detectable=false

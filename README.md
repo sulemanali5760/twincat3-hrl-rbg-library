@@ -13,7 +13,8 @@ reprogrammed.**
 
 The same Structured Text runs on simulated axes for virtual commissioning and on Beckhoff NC axes for
 the machine; rack size, axis data, conveyors, MFR link and telegram layout come from one JSON file.
-Every function block is covered by TcUnit tests that run on the soft-PLC.
+59 TcUnit tests run on the soft-PLC; what they do not cover is listed under
+[Scope and limits](#scope-and-limits).
 
 | | |
 |---|---|
@@ -57,6 +58,7 @@ referenced as the compiled library `NodeTree.library`, not copied.
 No TwinCAT needed. The page is a JavaScript port of the RBG and MFR logic: the RBG stores and
 retrieves pallets, the telegram log shows every order and answer, and buttons send the faulty
 telegrams from the interface test or fail the travel drive mid-job. (Source: `docs/index.html`.)
+
 ## What happens, in plain words
 
 1. A pallet arrives on the **in-feed** conveyor and passes the **I-point** (contour and barcode check). It stops on the **transfer station** in front of the aisle.
@@ -67,8 +69,9 @@ telegrams from the interface test or fail the travel drive mid-job. (Source: `do
 6. After every third store, the emulator orders the oldest pallet back out. The station is held free for it, the RBG brings the pallet to the station, and the out-feed takes it away.
 
 In simulation every axis follows a real speed/acceleration profile, so the times
-are realistic: one store or retrieval takes about 25–40 s, a FEM 9.851 double
-cycle about 52 s.
+are realistic: one store or retrieval takes about 16–27 s when the RBG already stands
+at the pick-up place, and up to about 42 s when it has to drive there empty first
+(calculated from the axis data below). A FEM 9.851 double cycle takes about 52 s.
 
 ## The plant
 
